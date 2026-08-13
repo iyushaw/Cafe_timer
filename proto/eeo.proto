@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package eeo;
+
+service Controller {
+  rpc Connect (stream Heartbeat) returns (stream Command);
+}
+
+message Heartbeat {
+  string agent_id = 1;
+  string hostname = 2;
+  double cpu_percent = 3;
+  double ram_percent = 4;
+  string active_user = 5;
+  uint64 uptime_seconds = 6;
+  int64 timestamp = 7;
+}
+
+message Command {
+  enum Action {
+    LOCK = 0;
+    UNLOCK = 1;
+    REBOOT = 2;
+    SHUTDOWN = 3;
+    EXECUTE_SCRIPT = 4;
+    UPDATE = 5;
+  }
+  string command_id = 1;
+  Action action = 2;
+  bytes payload = 3;
+  bytes signature = 4;
+  string signer_cert = 5;
+  int64 issued_at = 6;
+}
+
+message CommandAck {
+  string command_id = 1;
+  bool accepted = 2;
+  string error = 3;
+}

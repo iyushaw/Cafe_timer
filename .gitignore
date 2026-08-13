@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.env
+*.egg-info/
+data/
+*.db
+*.crt
+*.key
+*.csr
+ssl/
+build/
